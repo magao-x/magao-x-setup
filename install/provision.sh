@@ -165,6 +165,7 @@ fi
 
 if [[ -z "$CI" && "$MAGAOX_CONTAINER" != 1 && "$VM_KIND" == "none" ]]; then
     $SUDO bash -l "$setupRoot/configure_system/configure_startup_services.sh"
+    $SUDO bash -l "$setupRoot/configure_system/configure_xtelemdb_ingest.sh" || exit_with_error "Couldn't install the xtelemdb ingest service"
     log_info "Generating subuid and subgid files, may need to run podman system migrate"
     $SUDO python "$setupRoot/configure_system/generate_subuid_subgid.py" || exit_with_error "Generating subuid/subgid files for podman failed"
     $SUDO podman system migrate || exit_with_error "Could not run podman system migrate"
