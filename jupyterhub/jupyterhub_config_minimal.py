@@ -1,10 +1,15 @@
-import subprocess, os
+import subprocess, os, socket
 # Configuration file for jupyterhub.
 
 c = get_config()  #noqa
 
 # External-facing port
 c.JupyterHub.port = 9999
+_hostname = socket.gethostname().split('.')[0]
+if _hostname in ('exao1', 'exao2', 'exao3'):
+    # On the instrument computers, nginx on exao1 proxies each hub under
+    # /hub/<hostname>/, and the hub has to generate URLs with that prefix
+    c.JupyterHub.base_url = f'/hub/{_hostname}/'
 ## Number of days for a login cookie to be valid.
 #          Default is two weeks.
 #  Default: 14

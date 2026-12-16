@@ -41,6 +41,10 @@ reponame=dashboards
 parentdir=/opt/MagAOX/source/
 clone_or_update_and_cd $orgname $reponame $parentdir || exit 1
 $SUDO tee /etc/grafana/grafana.ini <<EOF || exit 1
+[server]
+# nginx on exao1 proxies Grafana under /grafana/ (see nginx/sup.conf)
+root_url = https://exao1.magao-x.org/grafana/
+serve_from_sub_path = true
 [paths]
 permitted_provisioning_paths = /opt/MagAOX/source/dashboards
 [feature_toggles]
