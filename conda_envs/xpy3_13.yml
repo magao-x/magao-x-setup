@@ -42,7 +42,7 @@ dependencies:
     - astroplan
     - hcipy
     - poppy
-    - fixr>=0.2.1
+    - fixr>=0.3.0
     - zarrs
     - jupyterlab-speedy-unfold
     - fitsview
