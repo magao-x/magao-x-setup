@@ -107,6 +107,7 @@ dnf $INSTALL_OPTS install \
     rsync \
     lapack-devel \
     python \
+    python3-psutil \
     fftw \
     fftw-devel \
     fftw-libs \
