@@ -1,0 +1,15 @@
+[Unit]
+Description=MagAO-X telemetry database ingest
+Requires=network.target
+After=network.target
+
+[Service]
+User=xsup
+WorkingDirectory=/home/xsup
+# MAGAOX_ROLE is set in a drop-in override by configure_xtelemdb_ingest.sh
+ExecStart=/opt/conda/envs/xpy3_13/bin/xtelemdb ingest -c /opt/MagAOX/config/dbIngest${MAGAOX_ROLE}.conf
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target
