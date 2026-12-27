@@ -3,6 +3,7 @@ channels:
 dependencies:
   - jupyterhub
   - jupyterlab
+  - psycopg2
 
   # if declaring pip dependencies, you also need to install
   # pip itself:
@@ -13,3 +14,4 @@ dependencies:
     - jupyterlab-speedy-unfold
     - fitsview
     - pyviewarr
+    - jupyterlab-db-explorer[pgsql]
